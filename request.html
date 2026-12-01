@@ -27,15 +27,22 @@
 
   /* ---------- الهيدر والقائمة ---------- */
   header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 50; }
+  .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
   .header-inner { width: min(1100px, 92%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
+  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; background: var(--white); border-radius: 50%; padding: 4px; }
   .brand strong { display: block; font-size: 1.1rem; }
   .brand small { color: #b9c6dc; }
   nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
   nav a:hover { background: rgba(255,255,255,.12); }
   nav a.active { background: var(--gold); color: var(--navy-dark); }
   #menu-btn, #menu-overlay { display: none; }
+
+  /* ---------- واجهة الترحيب ---------- */
+  .hero { background: var(--navy); color: var(--white); text-align: center; padding: 24px 0 20px; border-bottom: 5px solid var(--gold); }
+  .hero img { height: 80px; width: auto; margin-bottom: 8px; }
+  .hero-title { font-size: 1.6rem; font-weight: 800; margin: 0; }
+  .hero-sub { color: #b9c6dc; margin: 0; }
 
   /* ---------- البطاقات والفورم ---------- */
   .lead { color: var(--muted); margin: 0 0 12px; }
@@ -56,6 +63,13 @@
   button:hover { background: var(--navy-dark); }
   button.light { background: var(--white); color: var(--navy); border: 2px solid var(--navy); padding: 6px 18px; }
   [hidden] { display: none !important; }
+
+  /* ---------- ملخص الأخطاء ---------- */
+  .error-summary { background: #fdecea; border: 2px solid var(--err); border-radius: 8px; padding: 12px 18px; margin-bottom: 16px; }
+  .error-summary ul { margin: 8px 0 0; padding-inline-start: 20px; }
+  .error-summary a { color: var(--err); text-decoration: underline; }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+  input, select { scroll-margin-top: 90px; } /* so the sticky header doesn't cover the focused field */
 
   /* ---------- صندوق النتيجة والرقم المرجعي ---------- */
   .result { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 8px; border: 2px solid var(--ok); background: #eaf7ee; }
@@ -85,6 +99,9 @@
     .brand-logo { width: 38px; height: 38px; }
     .brand strong { font-size: 1rem; }
     .brand small { font-size: .72rem; }
+    .hero { padding: 16px 0 14px; }
+    .hero img { height: 60px; }
+    .hero-title { font-size: 1.25rem; }
     #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; }
     nav { position: fixed; top: 0; right: 0; bottom: 0; width: 75%; max-width: 300px; background: var(--navy-dark); display: flex; flex-direction: column; gap: 4px; padding: 70px 16px 16px; overflow-y: auto; z-index: 40; transform: translateX(100%); transition: transform .25s; }
     nav.open { transform: translateX(0); }
@@ -105,8 +122,10 @@
 <body>
 
 <header>
+  <div class="flag-strip"></div>
   <div class="header-inner">
     <a href="index.html" class="brand">
+      <img class="brand-logo" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
       <div>
         <strong>القنصليات المصرية بالخارج</strong>
         <small>وزارة الخارجية - البوابة الموحدة</small>
@@ -123,6 +142,14 @@
   </div>
   <div id="menu-overlay"></div>
 </header>
+
+<section class="hero">
+  <div class="container">
+    <img src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+    <p class="hero-title">جمهورية مصر العربية</p>
+    <p class="hero-sub">وزارة الخارجية وشئون المصريين بالخارج</p>
+  </div>
+</section>
 
 <main class="container">
   <h1>تقديم طلب إلكتروني</h1>
@@ -255,7 +282,8 @@
       <p class="hint">قد يُطلب منك الحضور الشخصي لتسليم الأصول، فالقنصليات لا تصدر الجواز بالوكالة.</p>
     </section>
 
-    <button type="submit">إرسال الطلب</button>
+    <div id="error-summary" class="error-summary" role="alert" hidden></div>
+    <button type="submit" id="submit-btn">إرسال الطلب</button>
     <div id="request-result" class="result" role="status" aria-live="polite"></div>
   </form>
 </main>
@@ -322,6 +350,13 @@
     $(id).classList.toggle("invalid", !!msg);
   }
 
+  // Turn 00966... into +966... and remove spaces and dashes
+  function normalizePhone(v) {
+    v = v.replace(/[\s-]/g, "");
+    if (v.indexOf("00") === 0) v = "+" + v.slice(2);
+    return v;
+  }
+
   function loadRequests() {
     try { return JSON.parse(localStorage.getItem("eg_requests") || "{}"); }
     catch (e) { return {}; }
@@ -364,7 +399,7 @@
   $("service").addEventListener("change", updateDocs);
   $("gender").addEventListener("change", updateDocs);
 
-  // ---------- Validators: each returns an error message or "" ----------
+// ---------- Validators: each returns an error message or "" ----------
   function fileValidator(types, msgType) {
     return function (_v, input) {
       var f = input.files && input.files[0];
@@ -400,7 +435,7 @@
     },
     passportExpiry: function (v) { return v ? "" : "اختر تاريخ انتهاء الجواز."; },
     phone: function (v) {
-      v = v.replace(/[\s-]/g, "");
+      v = normalizePhone(v);
       if (!v) return "اكتب رقم هاتفك.";
       if (!PHONE_PATTERN.test(v)) return "اكتب الرقم مع رمز الدولة، مثال: +966501234567";
       return "";
@@ -435,6 +470,11 @@
     });
   });
 
+  // Show the cleaned phone number in the field after leaving it
+  $("phone").addEventListener("blur", function () {
+    $("phone").value = normalizePhone($("phone").value);
+  });
+
   // Which fields are on screen right now
   function activeFields() {
     var ids = ["service", "country", "mission", "fullName", "gender", "nationalId", "passportNo", "passportExpiry", "phone", "email"];
@@ -444,6 +484,38 @@
       if (!$("g-marital").hidden) ids.push("doc-marital");
     }
     return ids;
+  }
+
+  // Field names shown in the error summary
+  var FIELD_NAMES = {
+    "service": "الخدمة", "country": "الدولة", "mission": "السفارة أو القنصلية",
+    "fullName": "الاسم الكامل", "gender": "النوع", "nationalId": "الرقم القومي",
+    "passportNo": "رقم الجواز", "passportExpiry": "تاريخ انتهاء الجواز",
+    "phone": "رقم الهاتف", "email": "البريد الإلكتروني",
+    "doc-passport": "صورة الجواز", "doc-id": "صورة بطاقة الرقم القومي",
+    "doc-residence": "صورة الإقامة", "doc-photo": "الصورة الشخصية",
+    "doc-military": "مستند التجنيد", "doc-marital": "مستند الحالة الاجتماعية"
+  };
+
+  // Build the list of errors above the submit button; each item jumps to its field
+  function showSummary(ids) {
+    var s = $("error-summary");
+    s.innerHTML = "";
+    var title = document.createElement("strong");
+    title.textContent = "يرجى تصحيح " + ids.length + " من الحقول التالية:";
+    s.appendChild(title);
+    var ul = document.createElement("ul");
+    ids.forEach(function (id) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + id;
+      a.textContent = FIELD_NAMES[id] + ": " + $(id + "-err").textContent;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); $(id).focus(); });
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    s.hidden = false;
   }
 
   // ---------- Prefill from the link (?service= and ?country=) ----------
@@ -464,14 +536,20 @@
     e.preventDefault();
     var box = $("request-result");
 
-    var ok = true;
-    activeFields().forEach(function (id) { if (!validateField(id)) ok = false; });
-    if (!ok) {
-      box.className = "result bad";
-      box.textContent = "يرجى تصحيح الأخطاء الموضحة بالأحمر.";
-      box.style.display = "block";
+    var errors = [];
+    activeFields().forEach(function (id) { if (!validateField(id)) errors.push(id); });
+    if (errors.length) {
+      box.style.display = "none";
+      showSummary(errors);
+      $(errors[0]).focus();   // jump to the first field with an error
       return;
     }
+    $("error-summary").hidden = true;
+
+    // Disable the button so the request can't be sent twice
+    var submitBtn = $("submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "تم إرسال الطلب";
 
     var data = loadRequests();
     var ref = newReference(data);
