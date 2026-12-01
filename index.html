@@ -36,6 +36,7 @@
 
   /* ---------- الهيدر والقائمة ---------- */
   header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 10; }
+  .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
@@ -47,7 +48,9 @@
   nav a.active { background: var(--gold); color: var(--navy-dark); }
 
   /* ---------- البحث (أول شيء يراه المواطن) ---------- */
-  #search { background: var(--navy); color: var(--white); text-align: center; padding: 56px 0 64px; border-bottom: 5px solid var(--gold); }
+  #search { background: var(--navy); color: var(--white); text-align: center; padding: 40px 0 64px; border-bottom: 5px solid var(--gold); }
+  .search-emblem { height: 96px; width: auto; margin-bottom: 8px; }
+  .search-country { color: #b9c6dc; font-weight: 700; margin: 0 0 12px; }
   #search h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; margin: 0 0 24px; }
   #search-box { display: flex; max-width: 640px; margin: 0 auto; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
   #service-search { flex: 1; min-width: 0; border: 0; padding: 18px 20px; font: inherit; font-size: 1.05rem; color: var(--ink); }
@@ -120,7 +123,9 @@
     #menu-overlay.open { display: block; }
 
     /* شبكة الخدمات والدول */
-    #search { padding: 40px 0 48px; }
+    #search { padding: 28px 0 48px; }
+    .search-emblem { height: 70px; }
+    .search-country { font-size: .9rem; }
     #search-btn { padding: 0 18px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .service { padding: 14px; }
@@ -149,9 +154,11 @@
 <body>
 
 <header>
+  <div class="flag-strip"></div>
   <div class="container header-inner">
     <a href="index.html" class="brand">
-     <div>
+      <img class="brand-logo" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+      <div>
         <strong>القنصليات المصرية بالخارج</strong>
         <small>وزارة الخارجية - البوابة الموحدة</small>
       </div>
@@ -170,6 +177,8 @@
 
 <section id="search">
   <div class="container">
+    <img class="search-emblem" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+    <p class="search-country">جمهورية مصر العربية - وزارة الخارجية وشئون المصريين بالخارج</p>
     <h1>ما الخدمة التي تحتاجها؟</h1>
     <div id="search-box" role="search">
       <label for="service-search" hidden>ابحث عن خدمة</label>
