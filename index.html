@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="اكتبوا أسماء المجموعة هنا">
+<meta name="description" content="البوابة الموحدة للقنصليات المصرية بالخارج">
+<meta name="keywords" content="القنصليات المصرية, جواز سفر, توكيل, الحكومة الإلكترونية">
+<title>القنصليات المصرية بالخارج | البوابة الموحدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- الألوان (غيّروها من هنا فقط) ---------- */
+  :root {
+    --navy: #0f2747;
+    --navy-dark: #091a31;
+    --gold: #c9a24a;
+    --ink: #1b2433;
+    --bg: #f3f6fa;
+    --white: #fff;
+    --muted: #5b6678;
+    --line: #d9e0ea;
+  }
+
+  /* ---------- الأساسيات ---------- */
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+    margin: 0; line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+  h2 { color: var(--navy); font-size: 1.6rem; margin: 0 0 8px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* ---------- الهيدر والقائمة ---------- */
+  header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 10; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
+  .brand strong { display: block; font-size: 1.1rem; }
+  .brand small { color: #b9c6dc; }
+  #menu-btn, #menu-overlay { display: none; }
+  nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  nav a.active { background: var(--gold); color: var(--navy-dark); }
+
+  /* ---------- البحث (أول شيء يراه المواطن) ---------- */
+  #search { background: var(--navy); color: var(--white); text-align: center; padding: 56px 0 64px; border-bottom: 5px solid var(--gold); }
+  #search h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; margin: 0 0 24px; }
+  #search-box { display: flex; max-width: 640px; margin: 0 auto; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #service-search { flex: 1; min-width: 0; border: 0; padding: 18px 20px; font: inherit; font-size: 1.05rem; color: var(--ink); }
+  #service-search:focus-visible { outline: none; }
+  #search-btn { border: 0; background: var(--gold); color: var(--navy-dark); font: inherit; font-weight: 800; padding: 0 28px; cursor: pointer; }
+  #search-btn:hover { background: #d8b45e; }
+  .hint { margin: 16px 0 0; color: #b9c6dc; font-size: .95rem; }
+  .hint-btn { background: none; border: 1px solid #4a6288; color: var(--white); border-radius: 20px; padding: 2px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .hint-btn:hover { background: rgba(255,255,255,.12); }
+
+  /* ---------- الأقسام ---------- */
+  section.block { padding: 48px 0; }
+  section.alt { background: #e8eef6; }
+  .note { margin: 0 0 20px; color: var(--muted); }
+
+  /* ---------- الخدمات ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+  .grid li[hidden] { display: none; }
+  .service { display: flex; flex-direction: column; height: 100%; padding: 22px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; }
+  .service:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .icon { font-size: 2rem; }
+  .service strong { color: var(--navy); font-size: 1.1rem; }
+  .service span.desc { color: var(--muted); font-size: .9rem; }
+  #no-results { display: none; margin-top: 20px; padding: 14px 18px; background: #fff7e0; border: 1px solid var(--gold); border-radius: 10px; }
+  #no-results a { color: #7a5a12; font-weight: 700; text-decoration: underline; }
+
+  /* ---------- حجز موعد وتتبع الطلب ---------- */
+  .two-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .action-card { display: block; background: var(--navy); color: var(--white); border-radius: 10px; padding: 26px; border-inline-start: 6px solid var(--gold); }
+  .action-card h3 { margin: 0 0 6px; font-size: 1.3rem; }
+  .action-card p { margin: 0; color: #c8d3e6; }
+  .action-card:hover { background: var(--navy-dark); }
+
+  /* ---------- الدول ---------- */
+  .countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .country { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--white); border: 1px solid var(--navy); border-radius: 10px; font-weight: 600; color: var(--navy); }
+  a.country:hover { background: var(--navy); color: var(--white); }
+  .soon { color: #7b8596; background: #eef1f6; border: 1px dashed var(--line); cursor: not-allowed; }
+  .soon em { font-style: normal; font-size: .75rem; background: #dde3ec; padding: 1px 8px; border-radius: 10px; }
+
+  /* ---------- الفوتر وزر المساعدة ---------- */
+  footer { background: var(--navy-dark); color: #b9c6dc; font-size: .95rem; border-top: 5px solid var(--gold); }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 32px; padding: 36px 0 24px; }
+  .footer-grid h3 { color: var(--gold); font-size: 1.05rem; margin: 0 0 12px; padding-bottom: 2px; border-bottom: 2px solid var(--gold); display: inline-block; }
+  .footer-brand img { height: 64px; width: auto; display: block; margin-bottom: 8px; }
+  .footer-brand p { margin: 0; color: #fff; font-weight: 700; }
+  .footer-brand small { color: #b9c6dc; }
+  .contact-list li { display: flex; gap: 8px; margin-bottom: 6px; }
+  .contact-list bdi { direction: ltr; unicode-bidi: isolate; color: #fff; }
+  .social a { display: inline-block; border: 1px solid #4a6288; border-radius: 20px; padding: 2px 16px; margin: 0 0 8px; margin-inline-end: 6px; color: #fff; }
+  .social a:hover { background: rgba(255,255,255,.12); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); text-align: center; padding: 12px 0 64px; font-size: .85rem; }
+  #help-btn { position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 20; background: var(--gold); color: var(--navy-dark); font-weight: 800; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+  #help-btn:hover { background: #d8b45e; }
+
+  /* ---------- تعديلات الموبايل فقط ---------- */
+  @media (max-width: 600px) {
+
+    /* قائمة جانبية بدل الشريط */
+    header { z-index: 50; }
+    .header-inner { flex-wrap: nowrap; padding: 8px 0; }
+    .brand-logo { width: 38px; height: 38px; }
+    .brand strong { font-size: 1rem; }
+    .brand small { font-size: .72rem; }
+    #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; cursor: pointer; }
+    nav { position: fixed; top: 0; right: 0; bottom: 0; width: 75%; max-width: 300px; background: var(--navy-dark); display: flex; flex-direction: column; gap: 4px; padding: 70px 16px 16px; overflow-y: auto; z-index: 40; transform: translateX(100%); transition: transform .25s; }
+    nav.open { transform: translateX(0); }
+    nav a { padding: 12px 14px; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    #menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 30; }
+    #menu-overlay.open { display: block; }
+
+    /* شبكة الخدمات والدول */
+    #search { padding: 40px 0 48px; }
+    #search-btn { padding: 0 18px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .service { padding: 14px; }
+
+    /* كارتا حجز الموعد وتتبع الطلب: مربعان جنب بعض بأيقونة */
+    .two-cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-card { text-align: center; padding: 16px 10px; border-inline-start: 0; border-top: 4px solid var(--gold); }
+    .action-card::before { display: block; font-size: 1.8rem; }
+    .action-card:nth-child(1)::before { content: "📅"; }
+    .action-card:nth-child(2)::before { content: "🔎"; }
+    .action-card h3 { font-size: 1.05rem; }
+    .action-card p { font-size: .8rem; }
+
+    /* الفوتر مضغوط */
+    .footer-grid { grid-template-columns: 1fr; gap: 14px; padding: 20px 0 8px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { height: 46px; margin: 0; }
+    .footer-bottom { padding: 10px 0 44px; }
+
+    /* زر المساعدة: دائرة بعلامة استفهام */
+    #help-btn { font-size: 0; width: 50px; height: 50px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; bottom: 16px; inset-inline-start: 16px; }
+    #help-btn::before { content: "؟"; font-size: 1.7rem; font-weight: 800; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <!-- شعار بسيط: نسر بدرع بألوان العلم -->
+      <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="شعار القنصليات المصرية">
+        <defs><clipPath id="shield"><path d="M24 20h16v18q0 8-8 12-8-4-8-12z"/></clipPath></defs>
+        <g fill="#c9a24a">
+          <circle cx="32" cy="12" r="4.5"/>
+          <path d="M23 20C14 18 8 22 5 28l18-2zM23 27C14 27 8 31 6 37l17-4zM23 34c-8 1-13 5-14 11l14-5z"/>
+          <path transform="translate(64 0) scale(-1 1)" d="M23 20C14 18 8 22 5 28l18-2zM23 27C14 27 8 31 6 37l17-4zM23 34c-8 1-13 5-14 11l14-5z"/>
+          <path d="M28 50l4 9 4-9z"/>
+        </g>
+        <g clip-path="url(#shield)">
+          <rect x="24" y="20" width="16" height="10" fill="#ce1126"/>
+          <rect x="24" y="30" width="16" height="9" fill="#fff"/>
+          <rect x="24" y="39" width="16" height="12" fill="#111"/>
+        </g>
+        <path d="M24 20h16v18q0 8-8 12-8-4-8-12z" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <strong>القنصليات المصرية بالخارج</strong>
+        <small>وزارة الخارجية - البوابة الموحدة</small>
+      </div>
+    </a>
+    <button type="button" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="request.html">تقديم طلب</a>
+      <a href="request.html#appointment">حجز موعد</a>
+      <a href="request.html#track">تتبع طلب</a>
+      <a href="help.html">المساعدة</a>
+    </nav>
+  </div>
+  <div id="menu-overlay"></div>
+</header>
+
+<section id="search">
+  <div class="container">
+    <h1>ما الخدمة التي تحتاجها؟</h1>
+    <div id="search-box" role="search">
+      <label for="service-search" hidden>ابحث عن خدمة</label>
+      <input id="service-search" type="search" placeholder="اكتب اسم الخدمة، مثل: جواز سفر" autocomplete="off">
+      <button type="button" id="search-btn">بحث</button>
+    </div>
+     </div>
+</section>
+
+<section id="services" class="block">
+  <div class="container">
+    <h2>الخدمات</h2>
+    <ul class="grid" id="services-list">
+      <li><a class="service" href="request.html?service=passport"><span class="icon">🛂</span><strong>جواز السفر</strong><span class="desc">إصدار أو تجديد</span></a></li>
+      <li><a class="service" href="request.html?service=poa"><span class="icon">📝</span><strong>التوكيلات</strong><span class="desc">توكيل عام أو خاص</span></a></li>
+      <li><a class="service" href="request.html?service=attestation"><span class="icon">📑</span><strong>تصديق المستندات</strong><span class="desc">شهادات وأوراق رسمية</span></a></li>
+      <li><a class="service" href="request.html?service=civil"><span class="icon">👨‍👩‍👧</span><strong>الأحوال المدنية</strong><span class="desc">ميلاد، زواج، قيد عائلي</span></a></li>
+      <li><a class="service" href="request.html?service=military"><span class="icon">🎖️</span><strong>الموقف من التجنيد</strong><span class="desc">للمصريين بالخارج</span></a></li>
+      <li><a class="service" href="request.html?service=other"><span class="icon">💬</span><strong>خدمات أخرى</strong><span class="desc">استفسار أو طلب خاص</span></a></li>
+    </ul>
+    <div id="no-results" role="status" aria-live="polite">لم نجد خدمة بهذا الاسم. جرّب كلمة أخرى أو افتح <a href="help.html">المساعدة</a>.</div>
+  </div>
+</section>
+
+<section id="actions" class="block alt">
+  <div class="container two-cols">
+    <a class="action-card" href="request.html#appointment">
+      <h3>احجز موعدًا</h3>
+      <p>اختر اليوم والوقت المناسبين وتجنّب الانتظار في الطابور.</p>
+    </a>
+    <a class="action-card" href="request.html#track">
+      <h3>تتبّع طلبك</h3>
+      <p>أدخل الرقم المرجعي لمعرفة حالة طلبك.</p>
+    </a>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+      <div>
+        <p>وزارة الخارجية والهجرة وشئون المصريين بالخارج</p>
+        <small>جمهورية مصر العربية</small>
+      </div>
+    </div>
+    <div>
+      <h3>تواصل معنا</h3>
+      <ul class="contact-list">
+        <li>📞 <bdi>19413</bdi></li>
+        <li>📠 <bdi>25746872 - 25796334 - 25777101-25774944 - 25772500 - 25796338 - 25746871</bdi></li>
+        <li>✉️ <bdi>contact.us@mfa.gov.eg</bdi></li>
+        <li>📍مبنى وزارة الخارجية، الحى الحكومى العاصمة الإدارية الجديدة</li>        
+      </ul>
+    </div>
+    <div class="social">
+      <h3>تابعنا</h3><br>
+      <a href="https://www.facebook.com/MFAEgypt/" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://twitter.com/mfaegypt?lang=ar" target="_blank" rel="noopener">تويتر</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© وزارة الخارجية وشئون المصريين بالخارج - خريف 2026 (مشروع طلابي)</div>
+  </div>
+</footer>
+
+<a id="help-btn" href="help.html">هل تحتاج إلى مساعدة؟</a>
+
+<script>
+(function () {
+  "use strict";
+
+  var input = document.getElementById("service-search");
+  var items = document.querySelectorAll("#services-list li");
+  var noResults = document.getElementById("no-results");
+
+  // ---------- البحث: يخفي الخدمات غير المطابقة ----------
+  function filterServices() {
+    var q = input.value.trim();
+    var visible = 0;
+    items.forEach(function (li) {
+      var match = li.textContent.indexOf(q) !== -1;
+      li.hidden = !match;
+      if (match) visible++;
+    });
+    noResults.style.display = visible === 0 ? "block" : "none";
+  }
+
+  input.addEventListener("input", filterServices);
+  document.getElementById("search-btn").addEventListener("click", function () {
+    filterServices();
+    document.getElementById("services").scrollIntoView();
+  });
+
+  // ---------- أزرار الاقتراحات (جواز، توكيل، تصديق) ----------
+  document.querySelectorAll(".hint-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      input.value = btn.getAttribute("data-q");
+      filterServices();
+      document.getElementById("services").scrollIntoView();
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var btn = document.getElementById("menu-btn");
+  var nav = document.getElementById("main-nav");
+  var overlay = document.getElementById("menu-overlay");
+
+  // ---------- Mobile side menu ----------
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+  }
+
+  btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  overlay.addEventListener("click", function () { setMenu(false); });
+  nav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+})();
+</script>
+</body>
+</html>
