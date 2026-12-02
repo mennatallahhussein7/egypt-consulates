@@ -30,6 +30,7 @@
   .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
   .header-inner { width: min(1100px, 92%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
   .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
   .brand strong { display: block; font-size: 1.1rem; }
   .brand small { color: #b9c6dc; }
   nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
@@ -89,6 +90,7 @@
     section.card { padding: 18px; }
     .row { grid-template-columns: 1fr; gap: 0; }
     .header-inner { flex-wrap: nowrap; padding: 8px 0; }
+    .brand-logo { width: 38px; height: 38px; }
     .brand strong { font-size: 1rem; }
     .brand small { font-size: .72rem; }
     #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; }
@@ -114,6 +116,7 @@
   <div class="flag-strip"></div>
   <div class="header-inner">
     <a href="index.html" class="brand">
+      <img class="brand-logo" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
       <div>
         <strong>القنصليات المصرية بالخارج</strong>
         <small>وزارة الخارجية - البوابة الموحدة</small>
@@ -397,7 +400,7 @@
   }
   $("country").addEventListener("change", fillPhoneCode);
 
-  // ---------- Show documents by service and gender ----------
+// ---------- Show documents by service and gender ----------
   function updateDocs() {
     $("docs-box").hidden = $("service").value !== "passport-renew";
     $("g-military").hidden = $("gender").value !== "male";
@@ -406,7 +409,7 @@
   $("service").addEventListener("change", updateDocs);
   $("gender").addEventListener("change", updateDocs);
 
-// ---------- Validators: each returns an error message or "" ----------
+  // ---------- Validators: each returns an error message or "" ----------
   function fileValidator(types, msgType) {
     return function (_v, input) {
       var f = input.files && input.files[0];
