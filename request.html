@@ -30,19 +30,12 @@
   .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
   .header-inner { width: min(1100px, 92%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; background: var(--white); border-radius: 50%; padding: 4px; }
   .brand strong { display: block; font-size: 1.1rem; }
   .brand small { color: #b9c6dc; }
   nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
   nav a:hover { background: rgba(255,255,255,.12); }
   nav a.active { background: var(--gold); color: var(--navy-dark); }
   #menu-btn, #menu-overlay { display: none; }
-
-  /* ---------- واجهة الترحيب ---------- */
-  .hero { background: var(--navy); color: var(--white); text-align: center; padding: 24px 0 20px; border-bottom: 5px solid var(--gold); }
-  .hero img { height: 80px; width: auto; margin-bottom: 8px; }
-  .hero-title { font-size: 1.6rem; font-weight: 800; margin: 0; }
-  .hero-sub { color: #b9c6dc; margin: 0; }
 
   /* ---------- البطاقات والفورم ---------- */
   .lead { color: var(--muted); margin: 0 0 12px; }
@@ -96,12 +89,8 @@
     section.card { padding: 18px; }
     .row { grid-template-columns: 1fr; gap: 0; }
     .header-inner { flex-wrap: nowrap; padding: 8px 0; }
-    .brand-logo { width: 38px; height: 38px; }
     .brand strong { font-size: 1rem; }
     .brand small { font-size: .72rem; }
-    .hero { padding: 16px 0 14px; }
-    .hero img { height: 60px; }
-    .hero-title { font-size: 1.25rem; }
     #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; }
     nav { position: fixed; top: 0; right: 0; bottom: 0; width: 75%; max-width: 300px; background: var(--navy-dark); display: flex; flex-direction: column; gap: 4px; padding: 70px 16px 16px; overflow-y: auto; z-index: 40; transform: translateX(100%); transition: transform .25s; }
     nav.open { transform: translateX(0); }
@@ -125,7 +114,6 @@
   <div class="flag-strip"></div>
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <img class="brand-logo" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
       <div>
         <strong>القنصليات المصرية بالخارج</strong>
         <small>وزارة الخارجية - البوابة الموحدة</small>
@@ -142,14 +130,6 @@
   </div>
   <div id="menu-overlay"></div>
 </header>
-
-<section class="hero">
-  <div class="container">
-    <img src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
-    <p class="hero-title">جمهورية مصر العربية</p>
-    <p class="hero-sub">وزارة الخارجية وشئون المصريين بالخارج</p>
-  </div>
-</section>
 
 <main class="container">
   <h1>تقديم طلب إلكتروني</h1>
@@ -228,7 +208,7 @@
     <section class="card">
       <h2>3. بيانات التواصل</h2>
       <div class="field">
-        <label for="phone">رقم الهاتف <span class="hint">(مع رمز الدولة، مثال: +966501234567)</span></label>
+        <label for="phone">رقم الهاتف <span class="hint">(يُكتب مفتاح الدولة تلقائيًا بعد اختيار الدولة)</span></label>
         <input id="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel">
         <p class="err" id="phone-err"></p>
       </div>
@@ -342,6 +322,14 @@
     "اليونان": ["السفارة - أثينا"]
   };
 
+  // Phone dial code for each country (same names as MISSIONS)
+  var DIAL_CODES = {
+    "السعودية": "+966", "الإمارات": "+971", "الكويت": "+965", "قطر": "+974",
+    "البحرين": "+973", "عُمان": "+968", "الأردن": "+962", "الولايات المتحدة": "+1",
+    "بريطانيا": "+44", "ألمانيا": "+49", "فرنسا": "+33", "إيطاليا": "+39",
+    "كندا": "+1", "أستراليا": "+61", "تركيا": "+90", "اليونان": "+30"
+  };
+
   // ---------- Helpers ----------
   function $(id) { return document.getElementById(id); }
 
@@ -350,10 +338,18 @@
     $(id).classList.toggle("invalid", !!msg);
   }
 
-  // Turn 00966... into +966... and remove spaces and dashes
+  // Dial code of the selected country (empty if no country yet)
+  function dialCode() { return DIAL_CODES[$("country").value] || ""; }
+
+  // Clean the phone: remove spaces and dashes, 00966... -> +966..., 0501234567 -> +966501234567
   function normalizePhone(v) {
     v = v.replace(/[\s-]/g, "");
     if (v.indexOf("00") === 0) v = "+" + v.slice(2);
+    var code = dialCode();
+    if (v && v.charAt(0) !== "+" && code) {
+      if (v.indexOf(code.slice(1)) === 0) v = "+" + v;       // typed 966501234567
+      else v = code + v.replace(/^0+/, "");                   // typed 0501234567
+    }
     return v;
   }
 
@@ -389,6 +385,17 @@
     if (list.length === 1) { sel.value = list[0]; }
   }
   $("country").addEventListener("change", fillMissions);
+
+  // Write the dial code in the phone field when the country changes
+  // (only if the field is empty or still holds the previous code, so a typed number is never lost)
+  function fillPhoneCode() {
+    var phone = $("phone");
+    var old = phone.getAttribute("data-code") || "";
+    var cur = phone.value.trim();
+    if (cur === "" || cur === old) { phone.value = dialCode(); }
+    phone.setAttribute("data-code", dialCode());
+  }
+  $("country").addEventListener("change", fillPhoneCode);
 
   // ---------- Show documents by service and gender ----------
   function updateDocs() {
@@ -436,7 +443,7 @@
     passportExpiry: function (v) { return v ? "" : "اختر تاريخ انتهاء الجواز."; },
     phone: function (v) {
       v = normalizePhone(v);
-      if (!v) return "اكتب رقم هاتفك.";
+      if (!v || v === dialCode()) return "اكتب رقم هاتفك بعد مفتاح الدولة.";
       if (!PHONE_PATTERN.test(v)) return "اكتب الرقم مع رمز الدولة، مثال: +966501234567";
       return "";
     },
@@ -470,7 +477,10 @@
     });
   });
 
-  // Show the cleaned phone number in the field after leaving it
+  // Phone: put the dial code in the field when it gets focus, and show the cleaned number when leaving it
+  $("phone").addEventListener("focus", function () {
+    if ($("phone").value.trim() === "") { $("phone").value = dialCode(); }
+  });
   $("phone").addEventListener("blur", function () {
     $("phone").value = normalizePhone($("phone").value);
   });
@@ -522,7 +532,7 @@
   var params = new URLSearchParams(location.search);
   if (params.get("service") === "passport") { $("service").value = "passport-renew"; }
   var countryCodes = { sa: "السعودية", ae: "الإمارات" };
-  if (countryCodes[params.get("country")]) { $("country").value = countryCodes[params.get("country")]; fillMissions(); }
+  if (countryCodes[params.get("country")]) { $("country").value = countryCodes[params.get("country")]; fillMissions(); fillPhoneCode(); }
   updateDocs();
 
   // ---------- Submit ----------
