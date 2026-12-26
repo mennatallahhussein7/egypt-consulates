@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Alaa Mahgoub Bakheit, Ebtsam Mohamed Eid, Esraa Ahmed Ali, Eman Mahmoud Nasr, Mennatallah Wael Hussein">
+<meta name="description" content="البوابة الموحدة للقنصليات المصرية بالخارج - الصفحة الرئيسية وصفحة تقديم الطلب في ملف واحد">
+<meta name="keywords" content="القنصليات المصرية, جواز سفر, تقديم طلب, الحكومة الإلكترونية">
+<title>القنصليات المصرية بالخارج | البوابة الموحدة</title>
+<style>
+ 
+
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f6fa; }
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ---------- Toast ---------- */
+  #toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); display: none; z-index: 10;
+           background: #0f2747; color: #fff; padding: 10px 20px; border-radius: 8px; font-family: sans-serif; }
+</style>
+</head>
+<body>
+
+<div id="toast" role="status"></div>
+
+<!-- Home page (index.html) -->
+<textarea id="src-index" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="البوابة الموحدة للقنصليات المصرية بالخارج">
+<meta name="keywords" content="القنصليات المصرية, جواز سفر, توكيل, الحكومة الإلكترونية">
+<title>القنصليات المصرية بالخارج | البوابة الموحدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  /* ---------- الألوان  ---------- */
+  :root {
+    --navy: #0f2747;
+    --navy-dark: #091a31;
+    --gold: #c9a24a;
+    --ink: #1b2433;
+    --bg: #f3f6fa;
+    --white: #fff;
+    --muted: #5b6678;
+    --line: #d9e0ea;
+  }
+
+  /* ---------- الأساسيات ---------- */
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+    margin: 0; line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+  h2 { color: var(--navy); font-size: 1.6rem; margin: 0 0 8px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* ---------- الهيدر والقائمة ---------- */
+  header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 10; }
+  .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand strong { display: block; font-size: 1.1rem; }
+  .brand small { color: #b9c6dc; }
+  #menu-btn, #menu-overlay { display: none; }
+  nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  nav a.active { background: var(--gold); color: var(--navy-dark); }
+
+  /* ---------- البحث (أول شيء يراه المواطن) ---------- */
+  #search { background: var(--navy); color: var(--white); text-align: center; padding: 40px 0 64px; border-bottom: 5px solid var(--gold); }
+  .search-emblem { height: 96px; width: auto; margin-bottom: 8px; }
+  .search-country { color: #b9c6dc; font-weight: 700; margin: 0 0 12px; }
+  #search h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; margin: 0 0 24px; }
+  #search-box { display: flex; max-width: 640px; margin: 0 auto; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #service-search { flex: 1; min-width: 0; border: 0; padding: 18px 20px; font: inherit; font-size: 1.05rem; color: var(--ink); }
+  #service-search:focus-visible { outline: none; }
+  #search-btn { border: 0; background: var(--gold); color: var(--navy-dark); font: inherit; font-weight: 800; padding: 0 28px; cursor: pointer; }
+  #search-btn:hover { background: #d8b45e; }
+  .hint { margin: 16px 0 0; color: #b9c6dc; font-size: .95rem; }
+  .hint-btn { background: none; border: 1px solid #4a6288; color: var(--white); border-radius: 20px; padding: 2px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .hint-btn:hover { background: rgba(255,255,255,.12); }
+  #search-results { max-width: 640px; margin: 10px auto 0; background: var(--white); color: var(--ink); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.25); text-align: start; max-height: 60vh; overflow-y: auto; }
+  .result-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .result-link:last-child { border-bottom: 0; }
+  .result-link:hover { background: #faf6ea; }
+  .result-icon { font-size: 1.6rem; }
+  .result-link strong { display: block; color: var(--navy); }
+  .result-desc { color: var(--muted); font-size: .9rem; }
+  .no-results { margin: 0; padding: 14px 18px; }
+  .no-results a { color: #7a5a12; font-weight: 700; text-decoration: underline; }
+
+  /* ---------- الأقسام ---------- */
+  section.block { padding: 48px 0; }
+  section.alt { background: #e8eef6; }
+  .note { margin: 0 0 20px; color: var(--muted); }
+
+  /* ---------- الخدمات ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+  .grid li[hidden] { display: none; }
+  .service { display: flex; flex-direction: column; height: 100%; padding: 22px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; }
+  .service:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .icon { font-size: 2rem; }
+  .service strong { color: var(--navy); font-size: 1.1rem; }
+  .service span.desc { color: var(--muted); font-size: .9rem; }
+
+  /* ---------- حجز موعد وتتبع الطلب ---------- */
+  .two-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .action-card { display: block; background: var(--navy); color: var(--white); border-radius: 10px; padding: 26px; border-inline-start: 6px solid var(--gold); }
+  .action-card h3 { margin: 0 0 6px; font-size: 1.3rem; }
+  .action-card p { margin: 0; color: #c8d3e6; }
+  .action-card:hover { background: var(--navy-dark); }
+
+  /* ---------- الدول ---------- */
+  .countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .country { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--white); border: 1px solid var(--navy); border-radius: 10px; font-weight: 600; color: var(--navy); }
+  a.country:hover { background: var(--navy); color: var(--white); }
+  .soon { color: #7b8596; background: #eef1f6; border: 1px dashed var(--line); cursor: not-allowed; }
+  .soon em { font-style: normal; font-size: .75rem; background: #dde3ec; padding: 1px 8px; border-radius: 10px; }
+
+  /* ---------- الفوتر وزر المساعدة ---------- */
+  footer { background: var(--navy-dark); color: #b9c6dc; font-size: .95rem; border-top: 5px solid var(--gold); }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 32px; padding: 36px 0 24px; }
+  .footer-grid h3 { color: var(--gold); font-size: 1.05rem; margin: 0 0 12px; padding-bottom: 2px; border-bottom: 2px solid var(--gold); display: inline-block; }
+  .footer-brand img { height: 64px; width: auto; display: block; margin-bottom: 8px; }
+  .footer-brand p { margin: 0; color: #fff; font-weight: 700; }
+  .footer-brand small { color: #b9c6dc; }
+  .contact-list li { display: flex; gap: 8px; margin-bottom: 6px; }
+  .contact-list bdi { direction: ltr; unicode-bidi: isolate; color: #fff; }
+  .social a { display: inline-block; border: 1px solid #4a6288; border-radius: 20px; padding: 2px 16px; margin: 0 0 8px; margin-inline-end: 6px; color: #fff; }
+  .social a:hover { background: rgba(255,255,255,.12); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); text-align: center; padding: 12px 0 64px; font-size: .85rem; }
+  #help-btn { position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 20; background: var(--gold); color: var(--navy-dark); font-weight: 800; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+  #help-btn:hover { background: #d8b45e; }
+
+  /* ----------  الموبايل  ---------- */
+  @media (max-width: 600px) {
+
+    /*قائمة جانبية ا */
+    header { z-index: 50; }
+    .header-inner { flex-wrap: nowrap; padding: 8px 0; }
+    .brand strong { font-size: 1rem; }
+    .brand small { font-size: .72rem; }
+    #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; cursor: pointer; }
+    nav { position: fixed; top: 0; right: 0; bottom: 0; width: 75%; max-width: 300px; background: var(--navy-dark); display: flex; flex-direction: column; gap: 4px; padding: 70px 16px 16px; overflow-y: auto; z-index: 40; transform: translateX(100%); transition: transform .25s; }
+    nav.open { transform: translateX(0); }
+    nav a { padding: 12px 14px; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    #menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 30; }
+    #menu-overlay.open { display: block; }
+
+    /* شبكة الخدمات والدول */
+    #search { padding: 28px 0 48px; }
+    .search-emblem { height: 70px; }
+    .search-country { font-size: .9rem; }
+    #search-btn { padding: 0 18px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .service { padding: 14px; }
+
+    /* كارتا حجز الموعد وتتبع الطلب: مربعان جنب بعض بأيقونة */
+    .two-cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-card { text-align: center; padding: 16px 10px; border-inline-start: 0; border-top: 4px solid var(--gold); }
+    .action-card::before { display: block; font-size: 1.8rem; }
+    .action-card:nth-child(1)::before { content: "📅"; }
+    .action-card:nth-child(2)::before { content: "🔎"; }
+    .action-card h3 { font-size: 1.05rem; }
+    .action-card p { font-size: .8rem; }
+
+    /* الفوتر مضغوط */
+    footer { font-size: .85rem; border-top-width: 3px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 8px; padding: 12px 0 6px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { height: 36px; margin: 0; }
+    .footer-brand p { font-size: .85rem; line-height: 1.5; }
+    .footer-brand small { font-size: .72rem; }
+    .footer-grid h3 { margin: 0 0 4px; font-size: .9rem; }
+    .contact-list li { gap: 6px; margin-bottom: 2px; font-size: .8rem; }
+    .social { display: flex; align-items: center; gap: 8px; }
+    .social h3 { margin: 0; }
+    .social br { display: none; }
+    .social a { margin: 0; padding: 0 12px; font-size: .8rem; }
+    .footer-bottom { padding: 6px 0 10px; font-size: .75rem; }
+
+    /* زر المساعدة: دائرة بعلامة استفهام */
+    #help-btn { font-size: 0; width: 50px; height: 50px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; bottom: 16px; inset-inline-start: 16px; }
+    #help-btn::before { content: "؟"; font-size: 1.7rem; font-weight: 800; }
+    #help-btn { transition: opacity .2s; }
+    #help-btn.at-footer { opacity: 0; pointer-events: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag-strip"></div>
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <div>
+        <strong>القنصليات المصرية بالخارج</strong>
+        <small>البوابة الموحدة</small>
+      </div>
+    </a>
+    <button type="button" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="request.html">تقديم طلب</a>
+      <a href="request.html#appointment">حجز موعد</a>
+      <a href="request.html#track">تتبع طلب</a>
+      <a href="help.html">المساعدة</a>
+    </nav>
+  </div>
+  <div id="menu-overlay"></div>
+</header>
+
+<section id="search">
+  <div class="container">
+    <img class="search-emblem" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+    <p class="search-country">جمهورية مصر العربية - وزارة الخارجية وشئون المصريين بالخارج</p>
+    <h1>ما الخدمة التي تحتاجها؟</h1>
+    <div id="search-box" role="search">
+      <label for="service-search" hidden>ابحث عن خدمة</label>
+      <input id="service-search" type="search" placeholder="اكتب اسم الخدمة، مثل: جواز سفر" autocomplete="off">
+      <button type="button" id="search-btn">بحث</button>
+    </div>
+    <div id="search-results" hidden aria-live="polite"></div>
+     </div>
+</section>
+
+<section id="services" class="block">
+  <div class="container">
+    <h2>الخدمات</h2>
+    <ul class="grid" id="services-list">
+      <li><a class="service" href="request.html?service=passport"><span class="icon">🛂</span><strong>جواز السفر</strong><span class="desc">إصدار أو تجديد</span></a></li>
+      <li><a class="service" href="request.html?service=poa"><span class="icon">📝</span><strong>التوكيلات</strong><span class="desc">توكيل عام أو خاص</span></a></li>
+      <li><a class="service" href="request.html?service=attestation"><span class="icon">📑</span><strong>تصديق المستندات</strong><span class="desc">شهادات وأوراق رسمية</span></a></li>
+      <li><a class="service" href="request.html?service=civil"><span class="icon">👨‍👩‍👧</span><strong>الأحوال المدنية</strong><span class="desc">ميلاد، زواج، قيد عائلي</span></a></li>
+      <li><a class="service" href="request.html?service=military"><span class="icon">🎖️</span><strong>الموقف من التجنيد</strong><span class="desc">للمصريين بالخارج</span></a></li>
+      <li><a class="service" href="request.html?service=other"><span class="icon">💬</span><strong>خدمات أخرى</strong><span class="desc">استفسار أو طلب خاص</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="actions" class="block alt">
+  <div class="container two-cols">
+    <a class="action-card" href="request.html#appointment">
+      <h3>احجز موعدًا</h3>
+      <p>اختر اليوم والوقت المناسبين وتجنّب الازدحام.</p>
+    </a>
+    <a class="action-card" href="request.html#track">
+      <h3>تتبّع طلبك</h3>
+      <p>أدخل الرقم المرجعي لمعرفة حالة طلبك.</p>
+    </a>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+      <div>
+        <p>وزارة الخارجية وشئون المصريين بالخارج</p>
+        <small>جمهورية مصر العربية</small>
+      </div>
+    </div>
+    <div>
+      <h3>تواصل معنا</h3>
+      <ul class="contact-list">
+        <li>📞 <bdi>19413</bdi></li>
+        <li>📠 <bdi>25746872 - 25796334 - 25777101-25774944 - 25772500 - 25796338 - 25746871</bdi></li>
+        <li>✉️ <bdi>contact.us@mfa.gov.eg</bdi></li>
+        <li>📍مبنى وزارة الخارجية، الحى الحكومى العاصمة الإدارية الجديدة</li>        
+      </ul>
+    </div>
+    <div class="social">
+      <h3>تابعنا</h3><br>
+      <a href="https://www.facebook.com/MFAEgypt/" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://twitter.com/mfaegypt?lang=ar" target="_blank" rel="noopener">تويتر</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© وزارة الخارجية وشئون المصريين بالخارج - خريف 2026 (مشروع طلابي)</div>
+  </div>
+</footer>
+
+<a id="help-btn" href="help.html">هل تحتاج إلى مساعدة؟</a>
+
+<script>
+(function () {
+  "use strict";
+
+  var input = document.getElementById("service-search");
+  var results = document.getElementById("search-results");
+  var MAX_RESULTS = 8;
+
+  // ---------- Search index ----------
+  var ENTRIES = [
+    { icon: "🛂", title: "تجديد جواز السفر", desc: "تجديد الجواز المنتهي أو القريب من الانتهاء", href: "request.html?service=passport", words: "جواز باسبور باسبورت passport تجديد انتهاء منتهي" },
+    { icon: "🛂", title: "استخراج جواز سفر لأول مرة", desc: "جواز جديد للمواليد والبالغين", href: "request.html?service=passport-new", words: "جواز باسبور باسبورت passport اصدار جديد اول مره" },
+    { icon: "📝", title: "التوكيلات", desc: "توكيل عام أو خاص", href: "request.html?service=poa", words: "توكيل وكاله اقرار اقرارات تفويض قضايا بيع شراء" },
+    { icon: "📑", title: "تصديق المستندات", desc: "شهادات وأوراق رسمية", href: "request.html?service=attestation", words: "تصديق توثيق ختم شهادات اوراق مستندات محررات" },
+    { icon: "👨‍👩‍👧", title: "الأحوال المدنية", desc: "ميلاد، زواج، قيد عائلي", href: "request.html?service=civil", words: "ميلاد زواج قيد عائلي وفاه احوال مدنيه" },
+    { icon: "🆔", title: "بطاقة الرقم القومي", desc: "استخراج أو تجديد", href: "request.html?service=nid", words: "بطاقه رقم قومي هويه كارنيه" },
+    { icon: "👶", title: "شهادة الميلاد", desc: "لمواليد الخارج", href: "request.html?service=birth", words: "ميلاد مولود مواليد طفل" },
+    { icon: "🧳", title: "وثيقة سفر مؤقتة", desc: "فقد الجواز أو حديثو الولادة", href: "request.html?service=tempdoc", words: "وثيقه سفر مؤقته ضياع فقد سرقه جواز مفقود" },
+    { icon: "⚖️", title: "صحيفة الحالة الجنائية", desc: "فيش وتشبيه", href: "request.html?service=criminal", words: "فيش جنائي سوابق صحيفه جنائيه حاله جنائيه" },
+    { icon: "💼", title: "تصريح العمل", desc: "استخراج أو تجديد", href: "request.html?service=work", words: "تصريح عمل رخصه شغل وظيفه" },
+    { icon: "💍", title: "الزواج والطلاق", desc: "إجراءات وإشهاد", href: "request.html?service=marriage", words: "زواج طلاق اشهاد عقد زواج توثيق" },
+    { icon: "🌐", title: "الإذن بالتجنس", desc: "مع الاحتفاظ بالجنسية المصرية", href: "request.html?service=naturalization", words: "تجنس جنسيه اجنبيه هجره" },
+    { icon: "📘", title: "وثيقة سفر فلسطينية", desc: "استخراج أو تجديد", href: "request.html?service=palestinian", words: "فلسطيني فلسطين وثيقه سفر" },
+    { icon: "🎖️", title: "الموقف من التجنيد", desc: "للمصريين بالخارج", href: "request.html?service=military", words: "تجنيد جيش خدمه عسكريه تسويه الموقف" },
+    { icon: "💬", title: "خدمات أخرى", desc: "استفسار أو طلب خاص", href: "request.html?service=other", words: "استفسار طلب اخر شكوى" },
+    { icon: "📋", title: "تقديم طلب إلكتروني", desc: "تعبئة البيانات ورفع المستندات والحصول على رقم مرجعي", href: "request.html", words: "تقديم طلب اونلاين نموذج رفع مستندات سفاره قنصليه السعوديه الامارات جده الرياض دبي ابوظبي الكويت قطر البحرين عمان الاردن امريكا بريطانيا المانيا فرنسا كندا" },
+    { icon: "📅", title: "حجز موعد", desc: "اختر اليوم والوقت المناسبين", href: "request.html#appointment", words: "موعد حجز ميعاد ازدحام طابور" },
+    { icon: "🔎", title: "تتبع الطلب", desc: "معرفة حالة الطلب بالرقم المرجعي", href: "request.html#track", words: "تتبع متابعه حاله الطلب رقم مرجعي استعلام" },
+    { icon: "❓", title: "المساعدة", desc: "الأسئلة الشائعة وطرق التواصل", href: "help.html", words: "مساعده دعم اسئله شائعه تواصل اتصال خط ساخن 19413 شكوى" }
+  ];
+
+  // ---------- Search ----------
+  function normalize(text) {
+    return text.toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي");
+  }
+
+  function tokensOf(text) {
+    return normalize(text).split(/\s+/)
+      .filter(function (t) { return t !== ""; })
+      .map(function (t) { return t.length > 4 ? t.replace(/^ال/, "") : t; });
+  }
+
+  ENTRIES.forEach(function (entry) {
+    entry.head = normalize(entry.title);
+    entry.text = normalize(entry.title + " " + entry.desc + " " + entry.words);
+  });
+
+  function search(query) {
+    var tokens = tokensOf(query);
+    var found = [];
+    ENTRIES.forEach(function (entry) {
+      var score = 0;
+      var matched = tokens.every(function (token) {
+        if (entry.text.indexOf(token) === -1) { return false; }
+        score += entry.head.indexOf(token) !== -1 ? 2 : 1;
+        return true;
+      });
+      if (matched) { found.push({ entry: entry, score: score }); }
+    });
+    found.sort(function (a, b) { return b.score - a.score; });
+    return found.slice(0, MAX_RESULTS).map(function (item) { return item.entry; });
+  }
+
+  // ---------- Results ----------
+  function showResults() {
+    var query = input.value.trim();
+    results.innerHTML = "";
+    if (query.length < 2) { results.hidden = true; return; }
+
+    var list = search(query);
+    if (list.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "no-results";
+      empty.appendChild(document.createTextNode("لم نجد نتيجة مطابقة. جرّب كلمة أخرى أو افتح "));
+      var help = document.createElement("a");
+      help.setAttribute("href", "help.html");
+      help.textContent = "المساعدة";
+      empty.appendChild(help);
+      empty.appendChild(document.createTextNode("."));
+      results.appendChild(empty);
+    }
+
+    list.forEach(function (entry) {
+      var link = document.createElement("a");
+      link.className = "result-link";
+      link.setAttribute("href", entry.href);
+
+      var icon = document.createElement("span");
+      icon.className = "result-icon";
+      icon.textContent = entry.icon;
+
+      var text = document.createElement("div");
+      var title = document.createElement("strong");
+      title.textContent = entry.title;
+      var desc = document.createElement("span");
+      desc.className = "result-desc";
+      desc.textContent = entry.desc;
+      text.appendChild(title);
+      text.appendChild(desc);
+
+      link.appendChild(icon);
+      link.appendChild(text);
+      results.appendChild(link);
+    });
+    results.hidden = false;
+  }
+
+  input.addEventListener("input", showResults);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      showResults();
+      var first = results.querySelector("a");
+      if (first) { first.focus(); }
+    }
+  });
+  document.getElementById("search-btn").addEventListener("click", function () {
+    showResults();
+    results.scrollIntoView({ block: "nearest" });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var btn = document.getElementById("menu-btn");
+  var nav = document.getElementById("main-nav");
+  var overlay = document.getElementById("menu-overlay");
+
+  // ---------- Mobile side menu ----------
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+  }
+
+  btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  overlay.addEventListener("click", function () { setMenu(false); });
+  nav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  // ---------- Help button ----------
+  var helpBtn = document.getElementById("help-btn");
+  var footer = document.querySelector("footer");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      helpBtn.classList.toggle("at-footer", entries[0].isIntersecting);
+    }).observe(footer);
+  }
+})();
+</script>
+</body>
+</html>
+</textarea>
+
+<!-- Request page (request.html) -->
+<textarea id="src-request" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تقديم طلب تجديد جواز السفر إلكترونيًا - القنصليات المصرية بالخارج">
+<meta name="keywords" content="تجديد جواز السفر, تقديم طلب, القنصليات المصرية">
+<title>تقديم طلب | القنصليات المصرية بالخارج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  /* ---------- الألوان ---------- */
+  :root {
+    --navy: #0f2747; --navy-dark: #091a31; --gold: #c9a24a;
+    --ink: #1b2433; --bg: #f3f6fa; --white: #fff; --muted: #5b6678;
+    --line: #d9e0ea; --err: #b3261e; --ok: #1e7a3c;
+  }
+
+  /* ---------- الأساسيات ---------- */
+  * { box-sizing: border-box; }
+  body { font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; line-height: 1.8; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(760px, 92%); margin: 0 auto; }
+  h1 { color: var(--navy); font-size: 2rem; margin: 32px 0 4px; }
+  h2 { color: var(--navy); border-bottom: 3px solid var(--gold); padding-bottom: 6px; margin: 0 0 16px; font-size: 1.4rem; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* ---------- الهيدر والقائمة ---------- */
+  header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 50; }
+  .flag-strip { height: 6px; background: linear-gradient(to bottom, #ce1126 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
+  .header-inner { width: min(1100px, 92%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
+  .brand strong { display: block; font-size: 1.1rem; }
+  .brand small { color: #b9c6dc; }
+  nav a { padding: 8px 14px; border-radius: 6px; font-weight: 600; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  nav a.active { background: var(--gold); color: var(--navy-dark); }
+  #menu-btn, #menu-overlay { display: none; }
+
+  /* ---------- البطاقات والفورم ---------- */
+  .lead { color: var(--muted); margin: 0 0 12px; }
+  .notice { background: #fff7e0; border: 1px solid var(--gold); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+  section.card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin: 20px 0; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-weight: 700; margin-bottom: 4px; }
+  .hint { color: var(--muted); font-size: .85rem; font-weight: 400; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="file"], select {
+    width: 100%; padding: 11px; font: inherit; border: 2px solid var(--line); border-radius: 6px; background: var(--white);
+  }
+  input:focus, select:focus { border-color: var(--navy); }
+  .invalid { border-color: var(--err) !important; }
+  .err { color: var(--err); font-size: .9rem; min-height: 1.2em; margin: 2px 0 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .doc-note { background: var(--bg); border-inline-start: 5px solid var(--gold); padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: .95rem; }
+  button { padding: 12px 32px; font: inherit; font-weight: 800; cursor: pointer; background: var(--navy); color: var(--white); border: 0; border-radius: 6px; }
+  button:hover { background: var(--navy-dark); }
+  button.light { background: var(--white); color: var(--navy); border: 2px solid var(--navy); padding: 6px 18px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- ملخص الأخطاء ---------- */
+  .error-summary { background: #fdecea; border: 2px solid var(--err); border-radius: 8px; padding: 12px 18px; margin-bottom: 16px; }
+  .error-summary ul { margin: 8px 0 0; padding-inline-start: 20px; }
+  .error-summary a { color: var(--err); text-decoration: underline; }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+  input, select { scroll-margin-top: 90px; } /* so the sticky header doesn't cover the focused field */
+
+  /* ---------- المستندات المطلوبة تحت اختيار الخدمة ---------- */
+  .service-docs { margin-top: 12px; padding: 14px 16px; background: #faf6ea; border: 1px solid var(--gold); border-radius: 8px; }
+  .service-docs h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
+  .service-docs ul { list-style: none; margin: 10px 0; padding: 0; }
+  .service-docs li { position: relative; margin-bottom: 8px; padding-inline-start: 28px; }
+  .service-docs li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: .75rem; line-height: 20px; text-align: center; }
+
+  /* ---------- صندوق النتيجة والرقم المرجعي ---------- */
+  .result { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 8px; border: 2px solid var(--ok); background: #eaf7ee; }
+  .result.bad { border-color: var(--err); background: #fdecea; }
+  .ref-box { text-align: center; margin: 12px 0; padding: 14px; background: var(--white); border: 2px dashed var(--navy); border-radius: 8px; }
+  .ref-box strong { display: block; font-size: 1.8rem; letter-spacing: 2px; color: var(--navy); direction: ltr; }
+
+  /* ---------- الفوتر وزر المساعدة ---------- */
+  footer { background: var(--navy-dark); color: #b9c6dc; font-size: .95rem; border-top: 5px solid var(--gold); margin-top: 40px; }
+  .footer-inner { width: min(1100px, 92%); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; padding: 32px 0 20px; align-items: center; }
+  .footer-brand img { height: 64px; width: auto; display: block; margin-bottom: 8px; }
+  .footer-brand p { margin: 0; color: #fff; font-weight: 700; }
+  .footer-brand small { color: #b9c6dc; }
+  .hotline h3 { color: var(--gold); font-size: 1.05rem; margin: 0 0 8px; padding-bottom: 2px; border-bottom: 2px solid var(--gold); display: inline-block; }
+  .hotline p { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 800; color: #fff; }
+  .hotline bdi { direction: ltr; unicode-bidi: isolate; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); text-align: center; padding: 12px 0 64px; font-size: .85rem; }
+  #help-btn { position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 20; background: var(--gold); color: var(--navy-dark); font-weight: 800; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+
+  /* ----------  الموبايل  ---------- */
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    section.card { padding: 18px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .header-inner { flex-wrap: nowrap; padding: 8px 0; }
+    .brand-logo { width: 38px; height: 38px; }
+    .brand strong { font-size: 1rem; }
+    .brand small { font-size: .72rem; }
+    #menu-btn { display: block; background: none; border: 1px solid #4a6288; color: #fff; font-size: 1.5rem; line-height: 1; padding: 4px 12px; border-radius: 6px; }
+    nav { position: fixed; top: 0; right: 0; bottom: 0; width: 75%; max-width: 300px; background: var(--navy-dark); display: flex; flex-direction: column; gap: 4px; padding: 70px 16px 16px; overflow-y: auto; z-index: 40; transform: translateX(100%); transition: transform .25s; }
+    nav.open { transform: translateX(0); }
+    nav a { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    #menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 30; }
+    #menu-overlay.open { display: block; }
+    footer { margin-top: 16px; font-size: .85rem; border-top-width: 3px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 6px; padding: 12px 0 6px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { height: 36px; margin: 0; }
+    .footer-brand p { font-size: .85rem; line-height: 1.5; }
+    .footer-brand small { font-size: .72rem; }
+    .hotline { display: flex; align-items: center; gap: 10px; }
+    .hotline h3 { margin: 0; padding: 0; border: 0; font-size: .9rem; }
+    .hotline p { font-size: 1rem; }
+    .footer-bottom { padding: 6px 0 10px; font-size: .75rem; }
+    #help-btn { font-size: 0; width: 50px; height: 50px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; bottom: 16px; inset-inline-start: 16px; }
+    #help-btn::before { content: "؟"; font-size: 1.7rem; font-weight: 800; }
+    #help-btn { transition: opacity .2s; }
+    #help-btn.at-footer { opacity: 0; pointer-events: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag-strip"></div>
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+      <div>
+        <strong>القنصليات المصرية بالخارج</strong>
+        <small>وزارة الخارجية - البوابة الموحدة</small>
+      </div>
+    </a>
+    <button type="button" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="request.html" class="active">تقديم طلب</a>
+      <a href="request.html#appointment">حجز موعد</a>
+      <a href="request.html#track">تتبع طلب</a>
+      <a href="help.html">المساعدة</a>
+    </nav>
+  </div>
+  <div id="menu-overlay"></div>
+</header>
+
+<main class="container">
+  <h1>تقديم طلب إلكتروني</h1>
+  <p class="lead">عبّئ البيانات وارفع المستندات، وستحصل على رقم مرجعي لتتبع طلبك.</p>
+    <form id="request-form" novalidate>
+
+
+    <!-- ===== 1) الخدمة والبعثة ===== -->
+    <section class="card">
+      <h2>1. الخدمة والبعثة</h2>
+      <div class="field">
+        <label for="service">الخدمة</label>
+        <select id="service">
+          <option value="">-- اختر الخدمة --</option>
+          <option value="passport-renew">تجديد جواز السفر</option>
+          <option value="passport-new">استخراج جواز سفر لأول مرة </option>
+          <option value="poa">التوكيلات </option>
+          <option value="attestation">تصديق المستندات </option>
+          <option value="civil">الأحوال المدنية </option>
+          <option value="nid">بطاقة الرقم القومي (استخراج أو تجديد)</option>
+          <option value="birth">شهادة ميلاد مصرية لمواليد الخارج</option>
+          <option value="tempdoc">وثيقة سفر مؤقتة</option>
+          <option value="criminal">صحيفة الحالة الجنائية</option>
+          <option value="work">تصريح العمل</option>
+          <option value="marriage">الزواج والطلاق</option>
+          <option value="naturalization">الإذن بالتجنس بجنسية أجنبية</option>
+          <option value="palestinian">وثيقة سفر للفلسطينيين</option>
+          <option value="military">الموقف من التجنيد</option>
+          <option value="other">خدمات أخرى</option>
+        </select>
+        <p class="err" id="service-err"></p>
+        <div id="service-docs" class="service-docs" hidden aria-live="polite">
+          <h3 id="service-docs-title"></h3>
+          <ul id="service-docs-list"></ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="country">الدولة</label>
+          <select id="country"><option value="">-- اختر الدولة --</option></select>
+          <p class="err" id="country-err"></p>
+        </div>
+        <div class="field">
+          <label for="mission">السفارة أو القنصلية</label>
+          <select id="mission" disabled><option value="">-- اختر الدولة أولًا --</option></select>
+          <p class="err" id="mission-err"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2) البيانات الشخصية ===== -->
+    <section class="card">
+      <h2>2. البيانات الشخصية</h2>
+      <div class="field">
+        <label for="fullName">الاسم الكامل <span class="hint">(كما في جواز السفر)</span></label>
+        <input id="fullName" type="text" autocomplete="name">
+        <p class="err" id="fullName-err"></p>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="gender">النوع</label>
+          <select id="gender">
+            <option value="">-- اختر --</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+          <p class="err" id="gender-err"></p>
+        </div>
+        <div class="field">
+          <label for="nationalId">الرقم القومي <span class="hint">(14 رقمًا)</span></label>
+          <input id="nationalId" type="text" inputmode="numeric" maxlength="14">
+          <p class="err" id="nationalId-err"></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="passportNo">رقم الجواز الحالي</label>
+          <input id="passportNo" type="text" maxlength="12" dir="ltr">
+          <p class="err" id="passportNo-err"></p>
+        </div>
+        <div class="field">
+          <label for="passportExpiry">تاريخ انتهاء الجواز</label>
+          <input id="passportExpiry" type="date">
+          <p class="err" id="passportExpiry-err"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3) بيانات التواصل ===== -->
+    <section class="card">
+      <h2>3. بيانات التواصل</h2>
+      <div class="field">
+        <label for="phone">رقم الهاتف <span class="hint">(يُكتب مفتاح الدولة تلقائيًا بعد اختيار الدولة)</span></label>
+        <input id="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel">
+        <p class="err" id="phone-err"></p>
+      </div>
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" dir="ltr" autocomplete="email">
+        <p class="err" id="email-err"></p>
+      </div>
+    </section>
+
+    <!-- ===== 4) المستندات (تظهر بعد اختيار الخدمة) ===== -->
+    <section class="card" id="docs-box" hidden>
+      <h2>4. المستندات المطلوبة</h2>
+      <p class="doc-note">صيغ الملفات: PDF أو JPG أو PNG، وحجم كل ملف حتى 5 ميجا.</p>
+
+      <div class="field">
+        <label for="doc-passport">صورة صفحة البيانات من الجواز الحالي</label>
+        <input id="doc-passport" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-passport-err"></p>
+      </div>
+      <div class="field">
+        <label for="doc-id">صورة بطاقة الرقم القومي <span class="hint">(أو شهادة الميلاد)</span></label>
+        <input id="doc-id" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-id-err"></p>
+      </div>
+      <div class="field">
+        <label for="doc-residence">صورة الإقامة في بلد المهجر</label>
+        <input id="doc-residence" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-residence-err"></p>
+      </div>
+      <div class="field">
+        <label for="doc-photo">صورة شخصية حديثة <span class="hint">(خلفية بيضاء، وملابس ملونة غير بيضاء)</span></label>
+        <input id="doc-photo" type="file" accept=".jpg,.jpeg,.png">
+        <p class="err" id="doc-photo-err"></p>
+      </div>
+      <div class="field" id="g-military" hidden>
+        <label for="doc-military">مستند الموقف من التجنيد <span class="hint">(للذكور)</span></label>
+        <input id="doc-military" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-military-err"></p>
+      </div>
+      <div class="field" id="g-marital" hidden>
+        <label for="doc-marital">مستند الحالة الاجتماعية <span class="hint">(للإناث: قسيمة زواج أو وثيقة طلاق أو شهادة وفاة الزوج، أو بطاقة موضحًا بها اسم الزوج)</span></label>
+        <input id="doc-marital" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-marital-err"></p>
+      </div>
+        <div class="field">
+        <label for="doc-receipt">صورة إيصال دفع الرسوم <span class="hint">(قيمة الرسوم تحددها القنصلية)</span></label>
+        <input id="doc-receipt" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="err" id="doc-receipt-err"></p>
+      </div>
+      <p class="hint">قد يُطلب منك الحضور الشخصي لاستلام جواز السفر، فالقنصليات لا تُصدر الجواز بالوكالة.</p>
+    </section>
+
+    <!-- ===== 4) المستندات لباقي الخدمات (تظهر بعد اختيار الخدمة) ===== -->
+    <section class="card" id="docs-other" hidden>
+      <h2>4. المستندات المطلوبة</h2>
+      <p class="doc-note">ارفع صورة من كل مستند مذكور تحت اختيار الخدمة. صيغ الملفات: PDF أو JPG أو PNG، وحجم كل ملف حتى 5 ميجا.</p>
+      <div class="field">
+        <label for="doc-other">المستندات <span class="hint">(يمكنك اختيار أكثر من ملف)</span></label>
+        <input id="doc-other" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+        <p class="err" id="doc-other-err"></p>
+      </div>
+    </section>
+
+    <div id="error-summary" class="error-summary" role="alert" hidden></div>
+    <button type="submit" id="submit-btn">إرسال الطلب</button>
+    <div id="request-result" class="result" role="status" aria-live="polite"></div>
+  </form>
+</main>
+
+<footer>
+  <div class="footer-inner footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.egyptconsulates.org/wwwroot/images/nisr.svg" alt="شعار جمهورية مصر العربية">
+      <div>
+        <p>وزارة الخارجية وشئون المصريين بالخارج</p>
+        <small>جمهورية مصر العربية</small>
+      </div>
+    </div>
+    <div class="hotline">
+      <h3>الخط الساخن</h3>
+      <p>📞 <bdi>19413</bdi></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">© وزارة الخارجية وشئون المصريين بالخارج - خريف 2026 (مشروع طلابي)</div>
+  </div>
+</footer>
+
+<a id="help-btn" href="help.html">هل تحتاج إلى مساعدة؟</a>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Rules ----------
+  var ID_LENGTH = 14;
+  var MAX_FILE_MB = 5;
+  var DOC_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+  var PHOTO_TYPES = ["image/jpeg", "image/png"];
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_PATTERN = /^\+\d{8,15}$/;
+  var PASSPORT_PATTERN = /^[A-Za-z0-9]{6,12}$/;
+
+  // Missions by country
+  var MISSIONS = {
+    "السعودية": ["القنصلية العامة - جدة", "السفارة - الرياض"],
+    "الإمارات": ["القنصلية العامة - دبي", "السفارة - أبوظبي"],
+    "الكويت": ["السفارة - الكويت"],
+    "قطر": ["السفارة - الدوحة"],
+    "البحرين": ["السفارة - المنامة"],
+    "عُمان": ["السفارة - مسقط"],
+    "الأردن": ["السفارة - عمّان"],
+    "الولايات المتحدة": ["السفارة - واشنطن", "القنصلية العامة - نيويورك", "القنصلية العامة - لوس أنجلوس", "القنصلية العامة - هيوستن", "القنصلية العامة - شيكاغو", "القنصلية العامة - سان فرانسيسكو"],
+    "بريطانيا": ["السفارة - لندن"],
+    "ألمانيا": ["السفارة - برلين", "القنصلية العامة - فرانكفورت"],
+    "فرنسا": ["السفارة - باريس", "القنصلية العامة - مرسيليا"],
+    "إيطاليا": ["السفارة - روما", "القنصلية العامة - ميلانو"],
+    "كندا": ["السفارة - أوتاوا", "القنصلية العامة - مونتريال"],
+    "أستراليا": ["السفارة - كانبرا", "القنصلية العامة - سيدني"],
+    "تركيا": ["السفارة - أنقرة", "القنصلية العامة - إسطنبول"],
+    "اليونان": ["السفارة - أثينا"]
+  };
+
+  // Dial codes by country
+  var DIAL_CODES = {
+    "السعودية": "+966", "الإمارات": "+971", "الكويت": "+965", "قطر": "+974",
+    "البحرين": "+973", "عُمان": "+968", "الأردن": "+962", "الولايات المتحدة": "+1",
+    "بريطانيا": "+44", "ألمانيا": "+49", "فرنسا": "+33", "إيطاليا": "+39",
+    "كندا": "+1", "أستراليا": "+61", "تركيا": "+90", "اليونان": "+30"
+  };
+
+  // ---------- Helpers ----------
+  function $(id) { return document.getElementById(id); }
+
+  function setError(id, msg) {
+    $(id + "-err").textContent = msg || "";
+    $(id).classList.toggle("invalid", !!msg);
+  }
+
+  // Dial code of the selected country
+  function dialCode() { return DIAL_CODES[$("country").value] || ""; }
+
+  // Normalize the phone number
+  function normalizePhone(v) {
+    v = v.replace(/[\s-]/g, "");
+    if (v.indexOf("00") === 0) v = "+" + v.slice(2);
+    var code = dialCode();
+    if (v &amp;&amp; v.charAt(0) !== "+" &amp;&amp; code) {
+      if (v.indexOf(code.slice(1)) === 0) v = "+" + v;       // typed 966501234567
+      else v = code + v.replace(/^0+/, "");                   // typed 0501234567
+    }
+    return v;
+  }
+
+  function loadRequests() {
+    try { return JSON.parse(localStorage.getItem("eg_requests") || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveRequests(data) {
+    try { localStorage.setItem("eg_requests", JSON.stringify(data)); }
+    catch (e) { /* storage not available: continue without saving */ }
+  }
+
+  // ---------- Fill the country and mission lists ----------
+  Object.keys(MISSIONS).forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    $("country").appendChild(o);
+  });
+
+  function fillMissions() {
+    var list = MISSIONS[$("country").value] || [];
+    var sel = $("mission");
+    sel.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = ""; first.textContent = list.length ? "-- اختر البعثة --" : "-- اختر الدولة أولًا --";
+    sel.appendChild(first);
+    list.forEach(function (m) {
+      var o = document.createElement("option");
+      o.value = m; o.textContent = m;
+      sel.appendChild(o);
+    });
+    sel.disabled = list.length === 0;
+    if (list.length === 1) { sel.value = list[0]; }
+  }
+  $("country").addEventListener("change", fillMissions);
+
+  // Update the dial code when the country changes
+  function fillPhoneCode() {
+    var phone = $("phone");
+    var old = phone.getAttribute("data-code") || "";
+    var cur = phone.value.trim();
+    if (cur === "" || cur === old) { phone.value = dialCode(); }
+    phone.setAttribute("data-code", dialCode());
+  }
+  $("country").addEventListener("change", fillPhoneCode);
+
+// ---------- Required documents for each service ----------
+  var ID_PROOF = "بطاقة الرقم القومي أو جواز سفر مصري ساري";
+  var RESIDENCE = "صورة الإقامة السارية";
+  var PHOTO = "صورة شخصية حديثة بخلفية بيضاء";
+  var FEES = "إيصال سداد الرسوم";
+
+  var SERVICE_DOCS = {
+    "passport-renew": {
+      title: "تجديد جواز السفر",
+      docs: ["صورة صفحة البيانات من الجواز الحالي", "بطاقة الرقم القومي أو شهادة الميلاد", RESIDENCE, PHOTO,
+             "مستند الموقف من التجنيد (للذكور)", "مستند الحالة الاجتماعية (للإناث)", "محضر فقد الجواز مترجمًا (عند فقد الجواز)", FEES]
+    },
+    "passport-new": {
+      title: "استخراج جواز سفر لأول مرة",
+      docs: ["شهادة الميلاد", "بطاقة الرقم القومي (للبالغين)", RESIDENCE, PHOTO, "مستند الموقف من التجنيد (للذكور)", "جواز سفر أحد الوالدين (للأطفال)", FEES]
+    },
+    poa: {
+      title: "التوكيلات والإقرارات",
+      docs: [ID_PROOF, "بيانات الوكيل في مصر: الاسم الرباعي والرقم القومي والعنوان", "نوع التوكيل (عام أو خاص أو قضايا أو بيع وشراء) وبياناته", FEES]
+    },
+    attestation: {
+      title: "تصديق المستندات",
+      docs: ["المستند المطلوب تصديقه", ID_PROOF, "تصديق مسبق من خارجية دولة الإقامة (للمستندات الصادرة منها)", FEES]
+    },
+    civil: {
+      title: "الأحوال المدنية",
+      docs: [ID_PROOF, "حسب الطلب: شهادة ميلاد أو وثيقة زواج أو قيد عائلي", "ترجمة معتمدة وتصديق للمستندات الأجنبية", FEES]
+    },
+    nid: {
+      title: "بطاقة الرقم القومي (استخراج أو تجديد)",
+      docs: ["البطاقة القديمة أو جواز سفر مصري ساري", RESIDENCE]
+    },
+    birth: {
+      title: "شهادة ميلاد مصرية لمواليد الخارج",
+      docs: ["شهادة الميلاد الأجنبية للمولود", "ترجمة معتمدة إلى العربية إن كانت بلغة أجنبية", "تصديق الشهادة وترجمتها من خارجية دولة الإقامة",
+             "جوازا سفر الوالدين", "وثيقة الزواج المصرية المميكنة (أو عقد الزواج الأجنبي مصدقًا من خارجية دولة الإقامة والبعثة)",
+             "إن كان أحد الوالدين أجنبيًا: ترجمة معتمدة لجواز سفره وعقد الزواج"]
+    },
+    tempdoc: {
+      title: "وثيقة سفر مؤقتة",
+      docs: [ID_PROOF, PHOTO, "ما يثبت سبب الطلب: محضر فقد الجواز أو شهادة ميلاد المولود", FEES]
+    },
+    criminal: {
+      title: "صحيفة الحالة الجنائية",
+      docs: [ID_PROOF, "نموذج الطلب", FEES]
+    },
+    work: {
+      title: "تصريح العمل (استخراج أو تجديد)",
+      docs: [ID_PROOF, "ما يثبت عملك بالخارج (عقد العمل أو إقامة العمل)", RESIDENCE, FEES]
+    },
+    marriage: {
+      title: "الزواج والطلاق",
+      docs: ["إثبات شخصية ساري للطرفين", "مستندات الحالة الاجتماعية", "عقد الزواج أو إشهاد الطلاق حسب الحالة", FEES]
+    },
+    naturalization: {
+      title: "الإذن بالتجنس بجنسية أجنبية",
+      docs: [ID_PROOF, "طلب الإذن بالتجنس"]
+    },
+    palestinian: {
+      title: "وثيقة سفر للفلسطينيين (استخراج أو تجديد)",
+      docs: ["وثيقة السفر القديمة (للتجديد)", PHOTO, "ما يثبت الإقامة", FEES]
+    },
+    military: {
+      title: "الموقف من التجنيد",
+      docs: [ID_PROOF, RESIDENCE, "مستندات تحددها مبادرة تسوية الموقف التجنيدي"]
+    },
+    other: {
+      title: "خدمات أخرى",
+      docs: [ID_PROOF, "مستندات الطلب", FEES]
+    }
+  };
+
+  // Render the required documents
+  function showServiceDocs() {
+    var data = SERVICE_DOCS[$("service").value];
+    var box = $("service-docs");
+    if (!data) { box.hidden = true; return; }
+
+    $("service-docs-title").textContent = "المستندات المطلوبة: " + data.title;
+
+    var list = $("service-docs-list");
+    list.innerHTML = "";
+    data.docs.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+    });
+
+    box.hidden = false;
+  }
+
+// ---------- Show documents by service and gender ----------
+  function updateDocs() {
+    $("docs-box").hidden = $("service").value !== "passport-renew";
+    $("docs-other").hidden = $("service").value === "" || $("service").value === "passport-renew";
+    showServiceDocs();
+    $("g-military").hidden = $("gender").value !== "male";
+    $("g-marital").hidden = $("gender").value !== "female";
+  }
+  $("service").addEventListener("change", updateDocs);
+  $("gender").addEventListener("change", updateDocs);
+
+  // ---------- Validators: each returns an error message or "" ----------
+  function fileValidator(types, msgType) {
+    return function (_v, input) {
+      var f = input.files &amp;&amp; input.files[0];
+      if (!f) return "ارفع هذا المستند.";
+      if (types.indexOf(f.type) === -1) return msgType;
+      if (f.size > MAX_FILE_MB * 1024 * 1024) return "حجم الملف أكبر من " + MAX_FILE_MB + " ميجابايت.";
+      return "";
+    };
+  }
+
+  var validators = {
+    service: function (v) { return v ? "" : "اختر الخدمة."; },
+    country: function (v) { return v ? "" : "اختر الدولة."; },
+    mission: function (v) { return v ? "" : "اختر السفارة أو القنصلية."; },
+    fullName: function (v) {
+      v = v.trim().replace(/\s+/g, " ");
+      if (!v) return "اكتب اسمك بالكامل.";
+      if (v.split(" ").length < 3) return "اكتب الاسم الثلاثي على الأقل.";
+      return "";
+    },
+    gender: function (v) { return v ? "" : "اختر النوع."; },
+    nationalId: function (v) {
+      if (!v) return "اكتب الرقم القومي.";
+      if (!/^\d+$/.test(v)) return "الرقم القومي أرقام فقط.";
+      if (v.length !== ID_LENGTH) return "الرقم القومي يجب أن يكون " + ID_LENGTH + " رقمًا.";
+      return "";
+    },
+    passportNo: function (v) {
+      v = v.trim();
+      if (!v) return "اكتب رقم الجواز.";
+      if (!PASSPORT_PATTERN.test(v)) return "رقم الجواز حروف وأرقام إنجليزية فقط (6 إلى 12 خانة).";
+      return "";
+    },
+    passportExpiry: function (v) { return v ? "" : "اختر تاريخ انتهاء الجواز."; },
+    phone: function (v) {
+      v = normalizePhone(v);
+      if (!v || v === dialCode()) return "اكتب رقم هاتفك بعد مفتاح الدولة.";
+      if (!PHONE_PATTERN.test(v)) return "اكتب الرقم مع رمز الدولة، مثال: +966501234567";
+      return "";
+    },
+    email: function (v) {
+      v = v.trim();
+      if (!v) return "اكتب بريدك الإلكتروني.";
+      if (!EMAIL_PATTERN.test(v)) return "اكتب بريدًا صحيحًا مثل name@example.com";
+      return "";
+    },
+    "doc-passport": fileValidator(DOC_TYPES, "الصيغ المقبولة: PDF أو JPG أو PNG."),
+    "doc-id": fileValidator(DOC_TYPES, "الصيغ المقبولة: PDF أو JPG أو PNG."),
+    "doc-residence": fileValidator(DOC_TYPES, "الصيغ المقبولة: PDF أو JPG أو PNG."),
+    "doc-photo": fileValidator(PHOTO_TYPES, "الصورة الشخصية JPG أو PNG فقط."),
+    "doc-military": fileValidator(DOC_TYPES, "الصيغ المقبولة: PDF أو JPG أو PNG."),
+    "doc-marital": fileValidator(DOC_TYPES, "الصيغ المقبولة: PDF أو JPG أو PNG."),
+    // Documents for the other services
+    "doc-other": function (_v, input) {
+      var files = input.files;
+      if (!files || files.length === 0) return "ارفع المستندات المطلوبة.";
+      for (var i = 0; i < files.length; i++) {
+        if (DOC_TYPES.indexOf(files[i].type) === -1) return "الصيغ المقبولة: PDF أو JPG أو PNG.";
+        if (files[i].size > MAX_FILE_MB * 1024 * 1024) return "الملف " + files[i].name + " أكبر من " + MAX_FILE_MB + " ميجابايت.";
+      }
+      return "";
+    }
+  };
+
+  function validateField(id) {
+    var el = $(id);
+    var msg = validators[id](el.value, el);
+    setError(id, msg);
+    return !msg;
+  }
+
+  // Field validation events
+  Object.keys(validators).forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("blur", function () { validateField(id); });
+    ["input", "change"].forEach(function (ev) {
+      el.addEventListener(ev, function () { if (el.classList.contains("invalid")) validateField(id); });
+    });
+  });
+
+  // Phone field events
+  $("phone").addEventListener("focus", function () {
+    if ($("phone").value.trim() === "") { $("phone").value = dialCode(); }
+  });
+  $("phone").addEventListener("blur", function () {
+    $("phone").value = normalizePhone($("phone").value);
+  });
+
+  // Fields to validate
+  function activeFields() {
+    var ids = ["service", "country", "mission", "fullName", "gender", "nationalId", "passportNo", "passportExpiry", "phone", "email"];
+    if (!$("docs-box").hidden) {
+      ids.push("doc-passport", "doc-id", "doc-residence", "doc-photo");
+      if (!$("g-military").hidden) ids.push("doc-military");
+      if (!$("g-marital").hidden) ids.push("doc-marital");
+    }
+    if (!$("docs-other").hidden) ids.push("doc-other");
+    return ids;
+  }
+
+  // Field labels for the error summary
+  var FIELD_NAMES = {
+    "service": "الخدمة", "country": "الدولة", "mission": "السفارة أو القنصلية",
+    "fullName": "الاسم الكامل", "gender": "النوع", "nationalId": "الرقم القومي",
+    "passportNo": "رقم الجواز", "passportExpiry": "تاريخ انتهاء الجواز",
+    "phone": "رقم الهاتف", "email": "البريد الإلكتروني",
+    "doc-passport": "صورة الجواز", "doc-id": "صورة بطاقة الرقم القومي",
+    "doc-residence": "صورة الإقامة", "doc-photo": "الصورة الشخصية",
+    "doc-military": "مستند التجنيد", "doc-marital": "مستند الحالة الاجتماعية", "doc-other": "المستندات"
+  };
+
+  // Error summary
+  function showSummary(ids) {
+    var s = $("error-summary");
+    s.innerHTML = "";
+    var title = document.createElement("strong");
+    title.textContent = "يرجى تصحيح " + ids.length + " من الحقول التالية:";
+    s.appendChild(title);
+    var ul = document.createElement("ul");
+    ids.forEach(function (id) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + id;
+      a.textContent = FIELD_NAMES[id] + ": " + $(id + "-err").textContent;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); $(id).focus(); });
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    s.hidden = false;
+  }
+
+  // ---------- Prefill from the link (?service= and ?country=) ----------
+  var params = new URLSearchParams(location.search);
+  if (params.get("service") === "passport") { $("service").value = "passport-renew"; }
+  if (SERVICE_DOCS[params.get("service")]) { $("service").value = params.get("service"); }
+  var countryCodes = { sa: "السعودية", ae: "الإمارات" };
+  if (countryCodes[params.get("country")]) { $("country").value = countryCodes[params.get("country")]; fillMissions(); fillPhoneCode(); }
+  updateDocs();
+
+  // ---------- Submit ----------
+  function newReference(existing) {
+    var ref;
+    do { ref = "EG-2026-" + Math.floor(100000 + Math.random() * 900000); } while (existing[ref]);
+    return ref;
+  }
+
+  $("request-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var box = $("request-result");
+
+    var errors = [];
+    activeFields().forEach(function (id) { if (!validateField(id)) errors.push(id); });
+    if (errors.length) {
+      box.style.display = "none";
+      showSummary(errors);
+      $(errors[0]).focus();   // jump to the first field with an error
+      return;
+    }
+    $("error-summary").hidden = true;
+
+    // Prevent duplicate submission
+    var submitBtn = $("submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "تم إرسال الطلب";
+
+    var data = loadRequests();
+    var ref = newReference(data);
+    var serviceSelect = $("service");
+    data[ref] = {
+      service: serviceSelect.options[serviceSelect.selectedIndex].text,
+      mission: $("mission").value,
+      name: $("fullName").value.trim(),
+      date: new Date().toISOString().slice(0, 10),
+      status: "قيد المراجعة"
+    };
+    saveRequests(data);
+
+    box.className = "result";
+    box.innerHTML =
+      "<strong>تم استلام طلبك بنجاح.</strong>" +
+      "<div class='ref-box'>رقمك المرجعي<strong id='ref-value'></strong></div>" +
+      "<p>احتفظ بهذا الرقم، فستحتاجه لتتبع حالة طلبك. سنراسلك على بريدك وهاتفك عند أي تحديث.</p>" +
+      "<button type='button' class='light' id='copy-btn'>نسخ الرقم</button> <span id='copy-msg'></span>";
+    $("ref-value").textContent = ref;
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    $("copy-btn").addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(ref).then(function () { $("copy-msg").textContent = "تم النسخ"; });
+      } catch (err) {
+        $("copy-msg").textContent = "انسخ الرقم يدويًا";
+      }
+    });
+  });
+
+  // ---------- Mobile side menu ----------
+  var btn = $("menu-btn"), nav = $("main-nav"), overlay = $("menu-overlay");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+  }
+  btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  overlay.addEventListener("click", function () { setMenu(false); });
+  nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  // ---------- Help button ----------
+  var helpBtn = document.getElementById("help-btn");
+  var footer = document.querySelector("footer");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      helpBtn.classList.toggle("at-footer", entries[0].isIntersecting);
+    }).observe(footer);
+  }
+})();
+</script>
+</body>
+</html>
+</textarea>
+
+<!-- Page loader -->
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Settings ----------
+  // Page sources
+  var PAGE_SOURCES = { index: "src-index", request: "src-request" };
+  // Country codes used in links
+  var COUNTRY_NAMES = { sa: "السعودية", ae: "الإمارات" };
+
+  var frames = {};   // page name -> its <iframe>
+  var toastTimer;
+
+  // ---------- Helpers ----------
+  // Notification
+  function showToast(message) {
+    var toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.style.display = "none"; }, 2500);
+  }
+
+  // Switch the visible page
+  function showPage(name) {
+    Object.keys(frames).forEach(function (key) {
+      frames[key].style.display = (key === name) ? "block" : "none";
+    });
+  }
+
+  // Set a form field value
+  function setField(doc, id, value) {
+    var field = doc.getElementById(id);
+    if (!field) return;
+    field.value = value;
+    field.dispatchEvent(new Event("change"));
+  }
+
+  // ---------- Navigation ----------
+  // Open a page with an optional query and hash
+  function goTo(name, rest) {
+    showPage(name);
+
+    var doc = frames[name].contentDocument;
+    var parts = rest.split("#");
+    var query = parts[0];
+    var hash = parts[1] || "";
+
+    // Pre-fill the request form from the link
+    if (name === "request" && query) {
+      var params = new URLSearchParams(query);
+      if (params.get("service") === "passport") { setField(doc, "service", "passport-renew"); }
+      if (doc.querySelector('#service option[value="' + params.get("service") + '"]')) { setField(doc, "service", params.get("service")); }
+      if (COUNTRY_NAMES[params.get("country")]) { setField(doc, "country", COUNTRY_NAMES[params.get("country")]); }
+    }
+
+    // Scroll to the section
+    var target = hash ? doc.getElementById(hash) : null;
+    if (target) { target.scrollIntoView(); } else { frames[name].contentWindow.scrollTo(0, 0); }
+  }
+
+  // Handle links between pages
+  function interceptLinks(doc) {
+    doc.addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest("a[href]") : null;
+      if (!link) return;
+      var href = link.getAttribute("href");
+
+      if (/^help\.html/.test(href)) {
+        event.preventDefault();
+        showToast("صفحة المساعدة غير متاحة في هذا الإصدار");
+        return;
+      }
+
+      var match = href.match(/^(index|request)\.html(.*)$/);
+      if (!match) return;            // external links work normally
+      event.preventDefault();
+      goTo(match[1], match[2]);
+    });
+  }
+
+  // ---------- Start ----------
+  function createFrame(name) {
+    var frame = document.createElement("iframe");
+    frame.title = name;
+    frame.srcdoc = document.getElementById(PAGE_SOURCES[name]).value;
+    frame.addEventListener("load", function () { interceptLinks(frame.contentDocument); });
+    document.body.appendChild(frame);
+    frames[name] = frame;
+  }
+
+  Object.keys(PAGE_SOURCES).forEach(createFrame);
+  showPage("index");
+})();
+</script>
+</body>
+</html>
